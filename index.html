@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,18 +12,27 @@
     <link rel="manifest" href="manifest.json">
 </head>
 
-<script>
-window.addEventListener("load", function() {
-    navigator.serviceWorker.getRegistration().then(reg => {
-        alert(
-            reg
-            ? "Service Worker: Terdaftar"
-            : "Service Worker: Belum terdaftar"
-        );
+<body>
+
+    <!-- SERVICE WORKER STATUS CHECK -->
+    <script>
+    window.addEventListener("load", function() {
+        if (!("serviceWorker" in navigator)) {
+            alert("Browser tidak mendukung Service Worker.");
+            return;
+        }
+
+        navigator.serviceWorker.getRegistration().then(reg => {
+            alert(
+                reg
+                ? "Service Worker: Terdaftar"
+                : "Service Worker: Belum terdaftar"
+            );
+        }).catch(error => {
+            alert("Pemeriksaan gagal: " + error.message);
+        });
     });
-});
-</script>
-    <body>
+    </script>
 
     <header class="navbar">
         <a href="#" class="logo">
@@ -71,13 +81,13 @@ window.addEventListener("load", function() {
 
             <p id="fileName">No file selected</p>
 
-<label for="outputFormat">Output Format</label>
+            <label for="outputFormat">Output Format</label>
 
-<select id="outputFormat">
-    <option value="mp3">MP3</option>
-    <option value="wav">WAV</option>
-</select>
-      
+            <select id="outputFormat">
+                <option value="mp3">MP3</option>
+                <option value="wav">WAV</option>
+            </select>
+
             <button id="convertButton" disabled>
                 Convert Audio
             </button>
@@ -87,7 +97,6 @@ window.addEventListener("load", function() {
 
     </main>
 
-
     <footer>
         <h3>Y3Mate</h3>
         <p>Simple. Fast. Accurate.</p>
@@ -96,18 +105,20 @@ window.addEventListener("load", function() {
 
     <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
     <script src="script.js"></script>
+
+    <!-- SERVICE WORKER REGISTRATION -->
     <script>
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function() {
-        navigator.serviceWorker.register("./service-worker.js")
-            .then(function() {
-                console.log("Y3Mate PWA Ready");
-            })
-            .catch(function(error) {
-                console.error("PWA Error:", error);
-            });
-    });
-}
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function() {
+            navigator.serviceWorker.register("./service-worker.js")
+                .then(function() {
+                    console.log("Y3Mate PWA Ready");
+                })
+                .catch(function(error) {
+                    console.error("PWA Error:", error);
+                });
+        });
+    }
     </script>
 
 </body>
