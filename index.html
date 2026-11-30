@@ -12,12 +12,14 @@
 </head>
 
 <script>
-navigator.serviceWorker.getRegistration().then(reg => {
-    alert(
-        reg
-        ? "Service Worker: Terdaftar"
-        : "Service Worker: Belum terdaftar"
-    );
+window.addEventListener("load", function() {
+    navigator.serviceWorker.getRegistration().then(reg => {
+        alert(
+            reg
+            ? "Service Worker: Terdaftar"
+            : "Service Worker: Belum terdaftar"
+        );
+    });
 });
 </script>
     <body>
