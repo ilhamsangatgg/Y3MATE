@@ -4,77 +4,14 @@
 // ==========================================
 
 
-// 1. YOUTUBE VIDEO PREVIEW
-
-const youtubeForm = document.getElementById("youtubeForm");
-const youtubeUrl = document.getElementById("youtubeUrl");
-const videoFrame = document.getElementById("videoFrame");
-
-youtubeForm.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const url = youtubeUrl.value.trim();
-    const videoId = getYouTubeID(url);
-
-    if (!videoId) {
-        videoFrame.innerHTML = "<p>Invalid YouTube URL.</p>";
-        return;
-    }
-
-    videoFrame.innerHTML = `
-        <iframe
-            width="100%"
-            height="220"
-            src="https://www.youtube.com/embed/${videoId}"
-            title="YouTube video preview"
-            frameborder="0"
-            allowfullscreen>
-        </iframe>
-    `;
-});
-
-/**
- * @param {string} url
- * @returns {string | null}
- */
-function getYouTubeID(url) {
-    try {
-        const parsedUrl = new URL(url);
-
-        if (parsedUrl.hostname === "youtu.be") {
-            return parsedUrl.pathname.slice(1) || null;
-        }
-
-        if (
-            ["www.youtube.com", "youtube.com", "m.youtube.com"]
-            .includes(parsedUrl.hostname)
-        ) {
-            if (parsedUrl.pathname === "/watch") {
-                return parsedUrl.searchParams.get("v");
-            }
-
-            const match = parsedUrl.pathname.match(
-                /^\/(?:embed|shorts)\/([^/?]+)/
-            );
-
-            return match ? match[1] : null;
-        }
-
-        return null;
-
-    } catch {
-        return null;
-    }
-}
-
-
-// 2. AUDIO FILE SELECTION
+// 1. AUDIO FILE SELECTION
 
 const audioFile = document.getElementById("audioFile");
 const fileName = document.getElementById("fileName");
 const convertButton = document.getElementById("convertButton");
 const statusText = document.getElementById("status");
 const outputFormat = document.getElementById("outputFormat");
+
 
 audioFile.addEventListener("change", function() {
     const file = audioFile.files[0];
@@ -91,7 +28,7 @@ audioFile.addEventListener("change", function() {
 });
 
 
-// 3. AUDIO CONVERTER
+// 2. AUDIO CONVERTER
 
 convertButton.addEventListener("click", async function() {
     const file = audioFile.files[0];
@@ -231,7 +168,7 @@ convertButton.addEventListener("click", async function() {
 });
 
 
-// 4. WAV ENCODER
+// 3. WAV ENCODER
 
 /**
  * @param {AudioBuffer} buffer
@@ -249,14 +186,14 @@ function audioBufferToWav(buffer) {
     const view = new DataView(wavBuffer);
 
     /**
-     * @param {number} offset
-     * @param {string} string
+     * @param {number} position
+     * @param {string} text
      */
-    function writeString(offset, string) {
-        for (let i = 0; i < string.length; i++) {
+    function writeString(position, text) {
+        for (let i = 0; i < text.length; i++) {
             view.setUint8(
-                offset + i,
-                string.charCodeAt(i)
+                position + i,
+                text.charCodeAt(i)
             );
         }
     }
