@@ -12,7 +12,18 @@
     <link rel="manifest" href="manifest.json">
 </head>
 
-<body>
+<script>
+navigator.serviceWorker.ready.then(reg => {
+    alert(
+        "Service Worker aktif: " +
+        (reg.active ? "YA" : "TIDAK")
+    );
+}).catch(error => {
+    alert("Gagal: " + error.message);
+});
+</script>
+    
+    <body>
 
     <!-- SERVICE WORKER STATUS CHECK -->
     <script>
