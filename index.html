@@ -1,19 +1,16 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#080D19">
 
     <title>Y3Mate - Your Audio, Your Way</title>
 
     <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="./manifest.json">
 </head>
 
-    <body>
+<body>
 
     <header class="navbar">
         <a href="#" class="logo">
@@ -37,27 +34,6 @@
             <p class="description">
                 Simple, fast and easy audio tools.
             </p>
-        </section>
-
-        <section class="converter">
-            <p class="subtitle">VIDEO PREVIEW</p>
-            <h2>YouTube Preview</h2>
-
-            <form id="youtubeForm">
-                <input
-                    type="url"
-                    id="youtubeUrl"
-                    placeholder="Paste YouTube URL..."
-                    required
-                >
-
-                <button type="submit">Preview</button>
-            </form>
-
-            <div id="videoFrame" class="video-frame">
-                <span>▶</span>
-                <p>Your video preview will appear here</p>
-            </div>
         </section>
 
         <section class="converter">
@@ -108,13 +84,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
     <script src="script.js"></script>
-        <script>
-if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./service-worker.js");
-    });
-}
-        </script>
 
 </body>
 </html>
