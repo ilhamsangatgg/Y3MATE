@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "y3mate-v1";
+const CACHE_NAME = "y3mate-v2";
 
 const ASSETS = [
     "./",
