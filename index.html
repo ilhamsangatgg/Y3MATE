@@ -6,62 +6,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080D19">
 
-    <title>Y3Mate PWA Test</title>
+    <title>Y3Mate - Your Audio, Your Way</title>
 
+    <link rel="stylesheet" href="./style.css">
     <link rel="manifest" href="./manifest.json">
+
+    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
 </head>
 
-<body style="
-    background: #000;
-    color: #fff;
-    font-family: monospace;
-    padding: 25px;
-">
+<body>
 
-    <h1>Y3Mate PWA Test</h1>
+    <header class="navbar">
+        <a href="#" class="logo">Y3MATE</a>
+    </header>
 
-    <p id="status">Memeriksa...</p>
-    <p id="controller">Memeriksa kontrol halaman...</p>
-    <p id="manifest">Memeriksa manifest...</p>
+    <main>
+        <section class="hero">
+            <h1>Your Audio, Your Way</h1>
+            <p>Simple and fast audio converter.</p>
+        </section>
+
+        <section class="converter">
+            <h2>Audio Converter</h2>
+
+            <form id="converterForm">
+
+                <label for="audioFile">
+                    Select Audio File
+                </label>
+
+                <input
+                    type="file"
+                    id="audioFile"
+                    accept="audio/*"
+                    required
+                >
+
+                <p id="fileName">No file selected</p>
+
+                <label for="outputFormat">
+                    Output Format
+                </label>
+
+                <select id="outputFormat">
+                    <option value="wav">WAV</option>
+                    <option value="mp3">MP3</option>
+                </select>
+
+                <button type="button" id="convertButton">
+                    Convert Audio
+                </button>
+
+                <p id="status">Ready</p>
+
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Y3Mate. All rights reserved.</p>
+    </footer>
+
+    <script src="./script.js"></script>
 
     <script>
-    async function checkPWA() {
-        const status = document.getElementById("status");
-        const controller = document.getElementById("controller");
-        const manifest = document.getElementById("manifest");
-
-        if (!("serviceWorker" in navigator)) {
-            status.textContent = "Service Worker tidak didukung.";
-            return;
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .catch(error => {
+                        console.error("Service Worker error:", error);
+                    });
+            });
         }
-
-        try {
-            const registration =
-                await navigator.serviceWorker.register(
-                    "./service-worker.js"
-                );
-
-            await navigator.serviceWorker.ready;
-
-            status.textContent =
-                "Service Worker aktif: " +
-                (registration.active ? "YA" : "TIDAK");
-
-            controller.textContent =
-                "Halaman dikendalikan: " +
-                (navigator.serviceWorker.controller ? "YA" : "TIDAK");
-
-            const response = await fetch("./manifest.json");
-            manifest.textContent =
-                "Manifest tersedia: " +
-                (response.ok ? "YA" : "TIDAK");
-
-        } catch (error) {
-            status.textContent = "Error: " + error.message;
-        }
-    }
-
-    checkPWA();
     </script>
 
 </body>
