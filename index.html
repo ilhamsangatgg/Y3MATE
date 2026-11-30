@@ -1,108 +1,67 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080D19">
 
-    <title>Y3Mate - Your Audio, Your Way</title>
+    <title>Y3Mate PWA Test</title>
 
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
+    <link rel="manifest" href="./manifest.json">
 </head>
 
-<body>
+<body style="
+    background: #000;
+    color: #fff;
+    font-family: monospace;
+    padding: 25px;
+">
 
-    <!-- SERVICE WORKER DIAGNOSTIC -->
+    <h1>Y3Mate PWA Test</h1>
+
+    <p id="status">Memeriksa...</p>
+    <p id="controller">Memeriksa kontrol halaman...</p>
+    <p id="manifest">Memeriksa manifest...</p>
+
     <script>
-    window.addEventListener("load", async function() {
+    async function checkPWA() {
+        const status = document.getElementById("status");
+        const controller = document.getElementById("controller");
+        const manifest = document.getElementById("manifest");
+
         if (!("serviceWorker" in navigator)) {
-            alert("Browser tidak mendukung Service Worker.");
+            status.textContent = "Service Worker tidak didukung.";
             return;
         }
 
         try {
-            const reg = await navigator.serviceWorker.ready;
+            const registration =
+                await navigator.serviceWorker.register(
+                    "./service-worker.js"
+                );
 
-            alert(
+            await navigator.serviceWorker.ready;
+
+            status.textContent =
                 "Service Worker aktif: " +
-                (reg.active ? "YA" : "TIDAK")
-            );
+                (registration.active ? "YA" : "TIDAK");
+
+            controller.textContent =
+                "Halaman dikendalikan: " +
+                (navigator.serviceWorker.controller ? "YA" : "TIDAK");
+
+            const response = await fetch("./manifest.json");
+            manifest.textContent =
+                "Manifest tersedia: " +
+                (response.ok ? "YA" : "TIDAK");
+
         } catch (error) {
-            alert("Gagal: " + error.message);
+            status.textContent = "Error: " + error.message;
         }
-    });
-    </script>
-
-    <header class="navbar">
-        <a href="#" class="logo">
-            <span class="logo-y">Y</span>
-            <span>3Mate</span>
-        </a>
-        <span class="menu">☰</span>
-    </header>
-
-    <main>
-        <section class="hero">
-            <p class="subtitle">SIMPLE AUDIO TOOLS</p>
-            <h1>Your Audio,<br><span>Your Way.</span></h1>
-            <p class="description">
-                Simple, fast and easy audio tools.
-            </p>
-        </section>
-
-        <section class="converter">
-            <p class="subtitle">AUDIO TOOLS</p>
-            <h2>Audio Converter</h2>
-
-            <p class="description">
-                Convert your audio files easily.
-            </p>
-
-            <label for="audioFile" class="upload">
-                <span>＋</span>
-                <strong>Choose Audio File</strong>
-                <small>MP3, WAV, OGG</small>
-            </label>
-
-            <input type="file" id="audioFile"
-                   accept="audio/*" hidden>
-
-            <p id="fileName">No file selected</p>
-
-            <label for="outputFormat">Output Format</label>
-
-            <select id="outputFormat">
-                <option value="mp3">MP3</option>
-                <option value="wav">WAV</option>
-            </select>
-
-            <button id="convertButton" disabled>
-                Convert Audio
-            </button>
-
-            <p id="status"></p>
-        </section>
-    </main>
-
-    <footer>
-        <h3>Y3Mate</h3>
-        <p>Simple. Fast. Accurate.</p>
-        <small>© 2026 Y3Mate. All rights reserved.</small>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
-    <script src="script.js"></script>
-
-    <!-- SERVICE WORKER REGISTRATION -->
-    <script>
-    if ("serviceWorker" in navigator) {
-        window.addEventListener("load", function() {
-            navigator.serviceWorker.register("./service-worker.js")
-                .catch(error => console.error("PWA Error:", error));
-        });
     }
+
+    checkPWA();
     </script>
 
 </body>
