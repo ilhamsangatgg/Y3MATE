@@ -12,36 +12,26 @@
     <link rel="manifest" href="manifest.json">
 </head>
 
-<script>
-navigator.serviceWorker.ready.then(reg => {
-    alert(
-        "Service Worker aktif: " +
-        (reg.active ? "YA" : "TIDAK")
-    );
-}).catch(error => {
-    alert("Gagal: " + error.message);
-});
-</script>
-    
-    <body>
+<body>
 
-    <!-- SERVICE WORKER STATUS CHECK -->
+    <!-- SERVICE WORKER DIAGNOSTIC -->
     <script>
-    window.addEventListener("load", function() {
+    window.addEventListener("load", async function() {
         if (!("serviceWorker" in navigator)) {
             alert("Browser tidak mendukung Service Worker.");
             return;
         }
 
-        navigator.serviceWorker.getRegistration().then(reg => {
+        try {
+            const reg = await navigator.serviceWorker.ready;
+
             alert(
-                reg
-                ? "Service Worker: Terdaftar"
-                : "Service Worker: Belum terdaftar"
+                "Service Worker aktif: " +
+                (reg.active ? "YA" : "TIDAK")
             );
-        }).catch(error => {
-            alert("Pemeriksaan gagal: " + error.message);
-        });
+        } catch (error) {
+            alert("Gagal: " + error.message);
+        }
     });
     </script>
 
@@ -50,20 +40,13 @@ navigator.serviceWorker.ready.then(reg => {
             <span class="logo-y">Y</span>
             <span>3Mate</span>
         </a>
-
         <span class="menu">☰</span>
     </header>
 
     <main>
-
         <section class="hero">
             <p class="subtitle">SIMPLE AUDIO TOOLS</p>
-
-            <h1>
-                Your Audio,<br>
-                <span>Your Way.</span>
-            </h1>
-
+            <h1>Your Audio,<br><span>Your Way.</span></h1>
             <p class="description">
                 Simple, fast and easy audio tools.
             </p>
@@ -83,12 +66,8 @@ navigator.serviceWorker.ready.then(reg => {
                 <small>MP3, WAV, OGG</small>
             </label>
 
-            <input
-                type="file"
-                id="audioFile"
-                accept="audio/*"
-                hidden
-            >
+            <input type="file" id="audioFile"
+                   accept="audio/*" hidden>
 
             <p id="fileName">No file selected</p>
 
@@ -105,7 +84,6 @@ navigator.serviceWorker.ready.then(reg => {
 
             <p id="status"></p>
         </section>
-
     </main>
 
     <footer>
@@ -122,12 +100,7 @@ navigator.serviceWorker.ready.then(reg => {
     if ("serviceWorker" in navigator) {
         window.addEventListener("load", function() {
             navigator.serviceWorker.register("./service-worker.js")
-                .then(function() {
-                    console.log("Y3Mate PWA Ready");
-                })
-                .catch(function(error) {
-                    console.error("PWA Error:", error);
-                });
+                .catch(error => console.error("PWA Error:", error));
         });
     }
     </script>
